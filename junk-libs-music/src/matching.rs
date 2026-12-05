@@ -351,14 +351,6 @@ mod tests {
             id: id(9),
             title: "Album".into(),
             artist: "Artist".into(),
-            artist_ids: vec![],
-            release_group_id: None,
-            disambiguation: None,
-            language: None,
-            script: None,
-            date: None,
-            country: None,
-            barcode: None,
             media: vec![Medium {
                 position: Some(1),
                 format: Some("Digital Media".into()),
@@ -371,6 +363,7 @@ mod tests {
                         artist: String::new(),
                         recording_id: Some(id(1)),
                         duration_ms: Some(180000),
+                        ..Default::default()
                     },
                     Track {
                         position: 2,
@@ -378,9 +371,11 @@ mod tests {
                         artist: String::new(),
                         recording_id: Some(id(2)),
                         duration_ms: Some(180000),
+                        ..Default::default()
                     },
                 ],
             }],
+            ..Default::default()
         }
     }
     #[test]
