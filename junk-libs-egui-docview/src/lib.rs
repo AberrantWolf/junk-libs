@@ -604,7 +604,7 @@ impl DocView {
                 ERect::from_min_max(Pos2::ZERO, egui::pos2(1.0, 1.0)),
                 Color32::WHITE,
             );
-            let resp = ui.interact(rect, ui.id().with("page_canvas"), Sense::click_and_drag());
+            let resp = ui.interact(rect, ui.scope_id().with("page_canvas"), Sense::click_and_drag());
 
             let scale = if page_size.x > 0.0 {
                 rect.width() / page_size.x
@@ -643,7 +643,7 @@ impl DocView {
         });
         // Mirror the (possibly clamped) offset so next frame's zoom math starts
         // from where the view actually is — including manual scrolls and pans.
-        self.scroll_offset = out.state.offset;
+        self.scroll_offset = out.state.clamped_offset();
         self.restore_anchor = false;
         if display.x > 0.0 && display.y > 0.0 {
             state.viewport_anchor = NormalizedPagePoint {
@@ -1061,14 +1061,16 @@ mod tests {
         let mut model = DeferredPage {
             bitmap: image::RgbaImage::from_pixel(100, 100, image::Rgba([255; 4])),
         };
-        let _ = ctx.run_ui(Default::default(), |ui| {
+        let mut out = ctx.run_ui(Default::default(), |ui| {
             view.show_readonly(ui, &mut model, &mut state, |_| {});
         });
+        out.textures_delta.clear();
         assert!(view.texture.is_some());
         state.page_index = 1;
-        let _ = ctx.run_ui(Default::default(), |ui| {
+        let mut out = ctx.run_ui(Default::default(), |ui| {
             view.show_readonly(ui, &mut model, &mut state, |_| {});
         });
+        out.textures_delta.clear();
         assert!(view.texture.is_none());
     }
 

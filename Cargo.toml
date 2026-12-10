@@ -35,7 +35,7 @@ junk-libs-egui-docview = { path = "junk-libs-egui-docview" }
 anyhow = "1"
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
-egui = "0.34"
+egui = "0.38"
 image = "0.25"
 crc32fast = "1.4"
 sha1 = "0.10"
@@ -45,5 +45,5 @@ base64 = "0.22"
 chd = "0.3.5"
 log = { version = "0.4", features = ["std"] }
 quick-xml = "0.41"
-lopdf = { version = "0.44", default-features = false }
+lopdf = { version = "0.48", default-features = false }
 tempfile = "3"
